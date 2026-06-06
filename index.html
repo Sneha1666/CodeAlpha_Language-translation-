@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar adjustments for premium slick feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] font-sans min-h-screen flex items-center justify-center p-4 md:p-8 relative overflow-x-hidden">
+
+    <div class="absolute w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] -top-40 -left-20 pointer-events-none"></div>
+    <div class="absolute w-[400px] h-[400px] bg-violet-600/10 rounded-full blur-[100px] -bottom-20 -right-20 pointer-events-none"></div>
+
+    <div class="bg-slate-900/60 backdrop-blur-xl w-full max-w-4xl rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-6 md:p-8 border border-slate-800/80 transition-all duration-300">
+        
+        <div class="flex items-center justify-between mb-6 border-b border-slate-800/60 pb-5">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-2.5 rounded-xl shadow-[0_4px_20px_rgba(79,70,229,0.3)]">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xl text-indigo-100"></i>
+                </div>
+                <h1 class="text-xl font-extrabold text-white tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">AI Translator</h1>
+            </div>
+            <div>
+                <span id="statusIndicator" class="bg-slate-800/80 text-slate-300 border border-slate-700/50 text-[11px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-2 transition-all duration-300">
+                    <span class="h-2 w-2 rounded-full bg-indigo-400 animate-pulse"></span> Ready
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 items-center">
+            <div class="relative group">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors z-10 text-xs font-bold uppercase tracking-wider">From</div>
+                <select id="sourceLang" class="w-full bg-slate-950/40 border border-slate-800/80 text-white font-medium rounded-xl p-3.5 pl-16 pr-10 text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all cursor-pointer shadow-inner">
+                    <option value="en" class="bg-slate-900 text-white">English</option>
+                    <option value="te" class="bg-slate-900 text-white">Telugu (తెలుగు)</option>
+                    <option value="hi" class="bg-slate-900 text-white">Hindi (हिन्दी)</option>
+                    <option value="es" class="bg-slate-900 text-white">Spanish (Español)</option>
+                    <option value="fr" class="bg-slate-900 text-white">French (Français)</option>
+                    <option value="de" class="bg-slate-900 text-white">German (Deutsch)</option>
+                    <option value="it" class="bg-slate-900 text-white">Italian (Italiano)</option>
+                    <option value="pt" class="bg-slate-900 text-white">Portuguese (Português)</option>
+                    <option value="zh" class="bg-slate-900 text-white">Chinese (中文)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-purple-400 transition-colors z-10 text-xs font-bold uppercase tracking-wider">To</div>
+                <select id="targetLang" class="w-full bg-slate-950/40 border border-slate-800/80 text-white font-medium rounded-xl p-3.5 pl-12 pr-10 text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all cursor-pointer shadow-inner">
+                    <option value="te" class="bg-slate-900 text-white">Telugu (తెలుగు)</option>
+                    <option value="en" class="bg-slate-900 text-white">English</option>
+                    <option value="hi" class="bg-slate-900 text-white">Hindi (हिन्दी)</option>
+                    <option value="es" class="bg-slate-900 text-white">Spanish (Español)</option>
+                    <option value="fr" class="bg-slate-900 text-white">French (Français)</option>
+                    <option value="de" class="bg-slate-900 text-white">German (Deutsch)</option>
+                    <option value="it" class="bg-slate-900 text-white">Italian (Italiano)</option>
+                    <option value="pt" class="bg-slate-900 text-white">Portuguese (Português)</option>
+                    <option value="zh" class="bg-slate-900 text-white">Chinese (中文)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col group">
+                <div class="relative border border-slate-800/80 group-focus-within:border-indigo-500/60 rounded-2xl p-4.5 bg-slate-950/30 shadow-inner transition-all duration-300">
+                    <textarea id="inputText" placeholder="Type something here... (Translates instantly)" class="w-full h-44 bg-transparent resize-none focus:outline-none text-slate-100 text-[15px] placeholder-slate-500 leading-relaxed" maxlength="2000"></textarea>
+                    
+                    <div class="flex justify-between items-center mt-3 pt-2.5 border-t border-slate-800/50">
+                        <span id="charCount" class="text-xs font-semibold text-slate-500 tracking-wide">0 / 2000</span>
+                        <button id="clearBtn" class="text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer flex items-center gap-1.5 opacity-80 hover:opacity-100">
+                            <i class="fa-solid fa-circle-xmark"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <div class="relative border border-slate-800/80 bg-slate-950/50 rounded-2xl p-4.5 min-h-[224px] flex flex-col justify-between shadow-inner">
+                    <div id="outputText" class="w-full h-36 text-slate-200 text-[15px] font-medium overflow-y-auto whitespace-pre-wrap leading-relaxed empty:before:content-['Translation will appear here live...'] empty:before:text-slate-600 empty:before:font-normal"></div>
+                    
+                    <div class="flex justify-end pt-2.5 border-t border-slate-800/40">
+                        <button id="copyBtn" title="Copy Output Text" class="px-3.5 py-1.5 bg-slate-900 border border-slate-800 hover:border-purple-500/50 text-slate-400 hover:text-purple-400 rounded-lg text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-clone text-[11px]"></i> <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sourceLang = document.getElementById('sourceLang');
+        const targetLang = document.getElementById('targetLang');
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const charCount = document.getElementById('charCount');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const statusIndicator = document.getElementById('statusIndicator');
+
+        let debounceTimer;
+
+        // Dynamic typing evaluation engine setup
+        inputText.addEventListener('input', () => {
+            charCount.textContent = `${inputText.value.length} / 2000`;
+            
+            updateStatus('typing');
+
+            // Reset execution clock interval sequence
+            clearTimeout(debounceTimer);
+
+            // Debouncing delay to evaluate system text data efficiently
+            debounceTimer = setTimeout(() => {
+                translateText();
+            }, 600);
+        });
+
+        // Trigger automatic parsing immediately on language options update configuration
+        sourceLang.addEventListener('change', translateText);
+        targetLang.addEventListener('change', translateText);
+
+        // UI Text space clear operations execution routine
+        clearBtn.addEventListener('click', () => {
+            inputText.value = '';
+            outputText.textContent = '';
+            charCount.textContent = '0 / 2000';
+            updateStatus('ready');
+        });
+
+        // Central Automated Core Transaction API Request System
+        async function translateText() {
+            const text = inputText.value.trim();
+            
+            if (!text) {
+                outputText.textContent = '';
+                updateStatus('ready');
+                return;
+            }
+
+            updateStatus('translating');
+
+            try {
+                const source = sourceLang.value;
+                const target = targetLang.value;
+                const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${source}|${target}`;
+
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("Connection processing issue encountered");
+
+                const data = await response.json();
+                
+                if (data.responseData && data.responseData.translatedText) {
+                    outputText.textContent = data.responseData.translatedText;
+                    updateStatus('ready');
+                } else {
+                    throw new Error("Incorrect structural format received");
+                }
+
+            } catch (error) {
+                console.error("Core Processing Error Logged:", error);
+                outputText.innerHTML = `<span class="text-rose-400 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Error communicating with API. Please try again.</span>`;
+                updateStatus('error');
+            }
+        }
+
+        // Beautiful Functional Micro-status state tracker animation controls setup
+        function updateStatus(state) {
+            if (state === 'ready') {
+                statusIndicator.className = "bg-slate-800/80 text-emerald-400 border border-emerald-500/20 text-[11px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-2";
+                statusIndicator.innerHTML = `<span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]"></span> Ready`;
+            } else if (state === 'typing') {
+                statusIndicator.className = "bg-slate-800/80 text-amber-400 border border-amber-500/20 text-[11px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-2";
+                statusIndicator.innerHTML = `<span class="h-2 w-2 rounded-full bg-amber-400 animate-ping"></span> Typing...`;
+            } else if (state === 'translating') {
+                statusIndicator.className = "bg-slate-800/80 text-indigo-400 border border-indigo-500/20 text-[11px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-2";
+                statusIndicator.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin text-[10px]"></i> Processing`;
+            } else if (state === 'error') {
+                statusIndicator.className = "bg-slate-800/80 text-rose-400 border border-rose-500/20 text-[11px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-2";
+                statusIndicator.innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span> Offline`;
+            }
+        }
+
+        // Functional copy layout clipboard operation sequences configuration
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = outputText.textContent;
+            if (textToCopy && !textToCopy.startsWith("Error")) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalContent = copyBtn.innerHTML;
+                    copyBtn.innerHTML = `<i class="fa-solid fa-square-check text-emerald-400 text-[11px]"></i> <span class="text-emerald-400">Copied!</span>`;
+                    copyBtn.classList.add('border-emerald-500/40', 'bg-emerald-950/20');
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalContent;
+                        copyBtn.classList.remove('border-emerald-500/40', 'bg-emerald-950/20');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
